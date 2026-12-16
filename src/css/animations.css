@@ -1,0 +1,119 @@
+/* OHO COFFE CO. — Motion layer
+   Purely additive: nothing here changes layout, colour or content.
+   Scroll-reveal states are driven by src/js/animations.js (class "anim" on <html>). */
+
+:root {
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
+  --ease-soft: cubic-bezier(.4, 0, .2, 1);
+}
+
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+}
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@keyframes nav-in {
+  from { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes hero-slide-in {
+  from { opacity: 0; transform: scale(1.05); }
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+}
+@keyframes swap-in {
+  from { opacity: 0; transform: translateY(5px); }
+}
+@keyframes seal-turn { to { rotate: 360deg; } }
+
+/* ---------- Page load ---------- */
+.navbar { animation: nav-in .6s var(--ease-out) backwards; transition: box-shadow .35s var(--ease-soft); }
+.navbar.is-scrolled { box-shadow: 0 10px 30px #0000005c; }
+
+.hero-copy > * { animation: rise-in .9s var(--ease-out) backwards; }
+.hero-copy > :nth-child(1) { animation-delay: .10s; }
+.hero-copy > :nth-child(2) { animation-delay: .20s; }
+.hero-copy > :nth-child(3) { animation-delay: .32s; }
+.hero-copy > :nth-child(4) { animation-delay: .44s; }
+.hero-gallery { animation: fade-in 1.1s var(--ease-soft) .15s backwards; }
+.hero-slide:not([hidden]) { animation: hero-slide-in 1.5s var(--ease-out) backwards; }
+.gallery-controls { animation: fade-in .8s ease .7s backwards; }
+.swap { animation: swap-in .45s var(--ease-out); }
+.roastery-seal { animation: seal-turn 60s linear infinite; }
+
+/* ---------- Switching between pages ---------- */
+.anim.navigated .view-panel.active:not(.adm-view) { animation: view-in .5s var(--ease-out); }
+
+/* ---------- Scroll reveal (states are set from JS) ---------- */
+.anim .rv { opacity: 0; }
+.anim .rv-in { animation: rise-in .85s var(--ease-out) backwards; animation-delay: var(--rv-delay, 0ms); }
+
+/* ---------- Buttons and links ---------- */
+.btn {
+  transition: color .18s, background-color .18s, border-color .18s,
+              transform .2s var(--ease-out), box-shadow .3s var(--ease-soft);
+}
+.btn:active:not(:disabled) { transform: scale(.97); }
+.filter-tab, .choice-tile, .qty-btn, .wishlist-btn, .gallery-controls button, .star-btn {
+  transition: color .18s, background-color .18s, border-color .18s, transform .2s var(--ease-out);
+}
+.filter-tab:active, .choice-tile:active, .qty-btn:active:not(:disabled),
+.wishlist-btn:active, .gallery-controls button:active { transform: scale(.95); }
+.star-btn:hover { transform: scale(1.15); }
+.wishlist-btn svg { transition: transform .25s var(--ease-out); }
+.wishlist-btn:hover svg { transform: scale(1.15); }
+.text-link :is(span, svg) { transition: transform .25s var(--ease-out); }
+.hero-actions .btn-gold svg { transition: transform .25s var(--ease-out); }
+.rule-item { transition: color .25s; }
+.back-to-top { opacity: 0; transform: translateY(10px); transition: opacity .3s, transform .3s var(--ease-out), visibility .3s, background-color .18s; }
+.back-to-top.visible { opacity: 1; transform: none; }
+
+@media (hover: hover) {
+  .btn-gold:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 24px #905c3b4d; }
+  .btn-outline:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn-gold:active:not(:disabled), .btn-outline:active:not(:disabled) { transform: scale(.97); }
+  .text-link:hover :is(span, svg) { transform: translateX(4px); }
+  .hero-actions .btn-gold:hover svg { transform: translateX(4px); }
+  .choice-tile:hover { transform: translateY(-1px); }
+
+  /* Product and offer cards */
+  .coffee-card, .privilege-card, .mini-rec-card img {
+    transition: transform .4s var(--ease-out), box-shadow .4s var(--ease-soft), border-color .3s;
+  }
+  .coffee-card:hover, .privilege-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--control-border);
+    box-shadow: 0 18px 40px #00000066;
+  }
+  .mini-rec-card:hover img { transform: scale(1.04); }
+}
+
+/* ---------- Overlays ---------- */
+dialog[open] { animation: dialog-in .3s var(--ease-out); }
+#login-choice[open]::backdrop { animation: fade-in .3s ease; }
+.modal-backdrop:not(.hidden) { animation: fade-in .25s ease; }
+.modal-backdrop:not(.hidden) .review-modal { animation: dialog-in .35s var(--ease-out); }
+.drawer-backdrop { backdrop-filter: blur(3px); }
+.mobile-drawer.open { animation: view-in .3s var(--ease-out); }
+.mobile-drawer.open > * { animation: swap-in .35s var(--ease-out) backwards; }
+.mobile-drawer.open > :nth-child(2) { animation-delay: .03s; }
+.mobile-drawer.open > :nth-child(3) { animation-delay: .06s; }
+.mobile-drawer.open > :nth-child(4) { animation-delay: .09s; }
+.mobile-drawer.open > :nth-child(5) { animation-delay: .12s; }
+.mobile-drawer.open > :nth-child(6) { animation-delay: .15s; }
+.mobile-drawer.open > :nth-child(7) { animation-delay: .18s; }
+.mobile-drawer.open > :nth-child(8) { animation-delay: .21s; }
+
+/* Menu grid re-entry after a category change */
+.grid-refresh > * { animation: rise-in .5s var(--ease-out) backwards; }
+.grid-refresh > :nth-child(3n + 2) { animation-delay: .05s; }
+.grid-refresh > :nth-child(3n + 3) { animation-delay: .1s; }
+
+/* ---------- Reduced motion: show everything immediately ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .anim .rv { opacity: 1; }
+  .roastery-seal { animation: none; }
+  .btn:active, .coffee-card:hover, .privilege-card:hover { transform: none !important; }
+}
