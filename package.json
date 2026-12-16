@@ -1,0 +1,17 @@
+{
+  "name": "oho-coffe-co",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "check": "node --check server/index.js && node --check server/db.js && node --check server/seed.js && node --check server/middleware/auth.js && node --check src/js/app.js && node --check src/js/admin.js && node --check src/js/data.js && node --check src/js/validation.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.12.0"
+  }
+}

@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OHO COFFE CO. — Artisan Roastery &amp; Café</title>
+    <meta
+      name="description"
+      content="OHO COFFE CO. — Specialty coffee and fresh pastries from our Lahore roastery. Browse the menu, customise your drink and order for delivery."
+    />
+    <meta property="og:title" content="OHO COFFE CO. — Artisan Roastery &amp; Café" />
+    <meta
+      property="og:description"
+      content="Small-batch coffee and fresh bakes from OHO COFFE CO., Lahore. Explore the menu and order for delivery."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght@0,72,500;0,72,600;1,72,500&amp;display=swap" />
+    <link rel="stylesheet" href="./src/css/styles.css" />
+    <link rel="stylesheet" href="./src/css/admin.css" />
+    <link rel="stylesheet" href="./src/css/animations.css" />
+    <script src="./src/js/animations.js"></script>
+  </head>
+  <body>
+    <!-- STICKY NAVIGATION BAR -->
+    <header class="navbar">
+      <div class="navbar-inner">
+        <button type="button" class="brand-btn" data-nav="home" aria-label="OHO COFFE CO. Home">
+          <span class="brand-wordmark">
+            <span class="brand-main">OHO</span>
+            <span class="brand-sub">COFFE CO.</span>
+          </span>
+        </button>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <button type="button" class="nav-link active" data-nav="home">Home</button>
+          <button type="button" class="nav-link" data-nav="menu">Menu</button>
+          <button type="button" class="nav-link" data-nav="customize">Customize</button>
+          <button type="button" class="nav-link" data-nav="offers">Offers</button>
+          <button type="button" class="nav-link" data-nav="about">Our story</button>
+          <button type="button" class="nav-link" data-nav="track">Track order</button>
+          <button type="button" class="nav-link" data-nav="contact">Contact</button>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="account-link" aria-haspopup="dialog" id="nav-auth-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+            <span>Login</span>
+          </button>
+          <button type="button" class="btn btn-gold btn-sm" id="open-cart-btn" aria-expanded="false" aria-controls="cart-drawer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM8 9V6a4 4 0 1 1 8 0v3"/></svg>
+            <span>Cart</span>
+            <span class="cart-badge" id="nav-cart-count">0</span>
+          </button>
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Menu" aria-controls="mobile-drawer" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer">
+        <button type="button" data-nav="home" class="active">Home</button>
+        <button type="button" data-nav="menu">Menu</button>
+        <button type="button" data-nav="customize">Customize</button>
+        <button type="button" data-nav="offers">Offers</button>
+        <button type="button" data-nav="about">Our story</button>
+        <button type="button" data-nav="track">Track order</button>
+        <button type="button" data-nav="contact">Contact</button>
+        <button type="button" aria-haspopup="dialog" id="mobile-auth-btn">Login</button>
+      </div>
+    </header>
+
+    <dialog id="login-choice" aria-labelledby="login-choice-title">
+      <div class="login-choice-body">
+        <div class="login-choice-heading">
+          <h2 id="login-choice-title">Sign in</h2>
+          <button type="button" id="close-login-choice" aria-label="Close login options">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+          </button>
+        </div>
+        <button type="button" class="login-option" data-nav="auth" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg>
+          <span>Customer login<small>Orders, rewards and account settings</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="login-option" data-nav="admin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5zM8.5 12l2.5 2.5 4.5-5"/></svg>
+          <span>Admin login<small>Manage orders, inventory and messages</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </dialog>
+
+    <main style="flex: 1;">
+      <!-- ==================== 1. HOME VIEW ==================== -->
+      <section class="view-panel active" data-view="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="kicker">Specialty coffee &amp; bakery</p>
+            <h1>Good coffee.<br><em>Slow mornings.</em></h1>
+            <p class="hero-desc">Small-batch coffee roasted right here in Lahore, paired with buttery pastries baked fresh each morning.</p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-gold" data-nav="menu">
+                Explore menu
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+              </button>
+              <button type="button" class="btn btn-outline" data-nav="customize">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 9h2a3 3 0 0 1 0 6h-2M7 2v2m5-2v2"/></svg>
+                Build your cup
+              </button>
+            </div>
+          </div>
+          <div class="hero-gallery" role="region" aria-label="Café highlights" aria-roledescription="carousel">
+            <img class="hero-slide" src="./src/assets/images/coffee_latte_art_1797323511151.jpg" alt="Rosetta latte art in a brown ceramic cup" data-caption="House latte" fetchpriority="high" />
+            <img class="hero-slide" src="./src/assets/images/coffee_iced_coldbrew_1797323513961.jpg" alt="Iced cold brew" data-caption="Cold brew" loading="lazy" hidden />
+            <img class="hero-slide" src="./src/assets/images/food_croissant.jpg" alt="Freshly baked butter croissant" data-caption="Butter croissant" loading="lazy" hidden />
+            <div class="gallery-controls">
+              <div aria-live="polite" aria-atomic="true">
+                <span id="hero-number">01</span><span class="gallery-rule"></span><span id="hero-caption">House latte</span>
+              </div>
+              <button type="button" data-slide="-1" aria-label="Previous highlight">
+                <svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+              </button>
+              <button type="button" data-slide="1" aria-label="Next highlight">
+                <svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <section class="story-band">
+          <div class="container split-grid">
+            <div class="storefront-photo">
+              <img src="./src/assets/images/hero_oho_storefront.jpg" width="768" height="1024" alt="OHO Coffee Co.’s ivy-covered brick café in Lahore, lit up at dusk" />
+              <svg class="roastery-seal" viewBox="0 0 120 120" aria-hidden="true">
+                <defs>
+                  <path id="seal-top" d="M17 60a43 43 0 0 1 86 0"/>
+                  <path id="seal-bottom" d="M10 60a50 50 0 0 0 100 0"/>
+                </defs>
+                <circle cx="60" cy="60" r="59" fill="var(--fb-bg)"/>
+                <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor"/>
+                <text><textPath href="#seal-top" startOffset="50%">OHO COFFE CO.</textPath></text>
+                <text><textPath href="#seal-bottom" startOffset="50%">ROASTED IN LAHORE</textPath></text>
+                <circle cx="14" cy="60" r="2" fill="currentColor"/><circle cx="106" cy="60" r="2" fill="currentColor"/>
+                <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M38 84Q61 66 72 42M58 63Q36 66 36 39Q59 40 58 63ZM58 63 41 45M48 75Q65 85 87 64Q65 57 48 75ZM48 75 79 66M70 46Q69 30 87 28Q88 45 70 46ZM70 46l13-14"/>
+                  <circle cx="65" cy="40" r="5"/><circle cx="72" cy="54" r="5"/><circle cx="82" cy="52" r="4"/>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <p class="kicker">Our story</p>
+              <h2 class="section-title">Made in Lahore, <em>one batch at a time.</em></h2>
+              <p>Our mornings start with the sound of the roasting drum and the smell of butter from the bakery. By the time the first espresso hits the cup, the croissants are ready.</p>
+              <button type="button" class="text-link" data-nav="about">Meet the roastery <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="container section-pad" aria-labelledby="featured-heading">
+          <div class="section-head">
+            <div><p class="kicker">From the bar</p><h2 class="section-title" id="featured-heading">House favourites</h2></div>
+            <button type="button" class="text-link" data-nav="menu">Full menu <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          </div>
+          <div class="grid-4" id="home-featured-grid"></div>
+        </section>
+
+        <section class="container section-pad">
+          <div class="section-head">
+            <div><p class="kicker" id="rec-kicker">Recommended</p><h2 class="section-title">Coffee &amp; company</h2></div>
+            <button type="button" class="btn btn-outline btn-sm hidden" id="home-repeat-order-btn">Repeat order</button>
+          </div>
+          <div class="grid-4" id="home-recommendations-grid"></div>
+        </section>
+        <section class="container home-offers">
+          <div class="section-head">
+            <div><p class="kicker">OHO Coffee Club</p><h2 class="section-title">A little extra</h2></div>
+            <button type="button" class="text-link" data-nav="offers">All offers <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="privilege-grid" id="home-privileges-grid"></div>
+        </section>
+      </section>
+
+      <!-- ==================== 2. MENU VIEW ==================== -->
+      <section class="view-panel" data-view="menu">
+        <div class="container section-pad">
+          <div class="page-header">
+            <div>
+              <p class="kicker">From the roastery</p>
+              <h1 class="section-title">Our menu</h1>
+            </div>
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input type="text" id="menu-search-input" class="input" placeholder="Search by item name..." aria-label="Search menu by item name" />
+            </div>
+          </div>
+
+          <div class="filter-bar" id="menu-filter-bar">
+            <button type="button" class="filter-tab active" data-filter="All">All</button>
+            <button type="button" class="filter-tab" data-filter="Espresso">Espresso</button>
+            <button type="button" class="filter-tab" data-filter="Hot Classics">Hot Classics</button>
+            <button type="button" class="filter-tab" data-filter="Signature">Signature</button>
+            <button type="button" class="filter-tab" data-filter="Iced & Cold">Iced &amp; Cold</button>
+            <button type="button" class="filter-tab" data-filter="Bakery & Bites">Bakery &amp; Bites</button>
+            <button type="button" class="filter-tab" data-filter="Wishlist">♥ Wishlist (<span id="menu-wishlist-count">0</span>)</button>
+          </div>
+
+          <div class="grid-3" id="menu-products-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. CUSTOMIZE COFFEE VIEW ==================== -->
+      <section class="view-panel" data-view="customize">
+        <div class="container section-pad">
+          <div class="page-header">
+            <div>
+              <p class="kicker">Coffee studio</p>
+              <h1 class="section-title">Build your cup</h1>
+            </div>
+          </div>
+
+          <div class="customizer-layout">
+            <!-- Real Coffee Preview Panel -->
+            <div class="cup-preview-panel">
+              <div class="cust-photo-wrap">
+                <img id="cust-preview-img" src="./src/assets/images/coffee_espresso.jpg" alt="Selected Coffee" />
+                <div class="cust-photo-scrim"></div>
+                <div class="cust-photo-overlay">
+                  <strong id="cust-preview-name" style="font-family: var(--display); font-size: 1.35rem;">Espresso</strong>
+                  <span class="font-mono-num gold-text" id="cust-preview-meta" style="font-size: 0.78rem;">Medium · Hot</span>
+                </div>
+              </div>
+
+              <div class="cust-spec-list" id="cust-spec-tags"></div>
+              <div id="cust-stock-info" class="font-mono-num" style="font-size: 0.76rem; color: var(--fb-gold-muted);"></div>
+
+              <div style="width: 100%; border-top: 1px solid var(--fb-border); padding-top: 16px;">
+                <p id="cust-summary-text" style="font-size: 0.78rem; color: var(--fb-beige); margin-bottom: 14px;"></p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                  <div>
+                    <div style="font-size: 0.72rem; color: var(--fb-gold-muted);">Custom Total</div>
+                    <div class="font-mono-num gold-text" id="cust-live-price" style="font-size: 1.85rem; font-weight: 700;">
+                      Rs. 490
+                    </div>
+                  </div>
+                  <div class="qty-stepper">
+                    <button type="button" class="qty-btn" id="cust-qty-minus" aria-label="Decrease quantity">-</button>
+                    <input type="number" class="qty-val qty-input" id="cust-qty-val" value="1" min="1" inputmode="numeric" aria-label="Enter quantity" />
+                    <button type="button" class="qty-btn plus" id="cust-qty-plus" aria-label="Increase quantity">+</button>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-gold" id="cust-add-btn" style="width: 100%;">
+                  Add Custom Coffee to Cart
+                </button>
+              </div>
+            </div>
+
+            <!-- Options Panel -->
+            <div class="surface-card" style="display: flex; flex-direction: column; gap: 22px;">
+              <div>
+                <label class="form-label" for="cust-base-select" style="font-size: 1.05rem; color: var(--fb-cream);">
+                  Choose your coffee
+                </label>
+                <select id="cust-base-select" class="select"></select>
+              </div>
+
+              <div class="grid-2" style="gap: 18px;">
+                <div>
+                  <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Cup size</h3>
+                  <div class="option-grid-3" id="cust-size-options"></div>
+                </div>
+                <div>
+                  <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Temperature</h3>
+                  <div class="option-grid-2" id="cust-temp-options"></div>
+                </div>
+              </div>
+
+              <div>
+                <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Milk</h3>
+                <div class="option-grid-3" id="cust-milk-options"></div>
+              </div>
+
+              <div>
+                <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Sweetness</h3>
+                <div class="filter-bar" id="cust-sugar-options" style="margin-bottom: 0;"></div>
+              </div>
+
+              <div>
+                <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Extra espresso</h3>
+                <button type="button" class="choice-tile" id="cust-extra-shot-btn" style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                  <span>Add a double ristretto</span>
+                  <span class="font-mono-num gold-text">+Rs. 180</span>
+                </button>
+              </div>
+
+              <div>
+                <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Toppings &amp; flavours</h3>
+                <div class="option-grid-2" id="cust-toppings-options"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. OFFERS & COUPONS VIEW ==================== -->
+      <section class="view-panel" data-view="offers">
+        <div class="container section-pad">
+          <div class="page-header">
+            <div>
+              <p class="kicker">OHO Coffee Club</p>
+              <h1 class="section-title">Offers &amp; rewards</h1>
+            </div>
+          </div>
+
+          <div class="privilege-grid" id="offers-coupons-grid" style="margin-bottom: 28px;"></div>
+
+          <div class="surface-card" style="margin-bottom: 24px;">
+            <h2 style="font-size: 1.35rem; margin-bottom: 6px;">Student discount</h2>
+            <p class="muted-text" style="font-size: 0.85rem; margin-bottom: 14px;">
+              Verify your university email with a one-time passcode to receive <strong>10% off every order</strong> using uppercase code <code class="font-mono-num gold-text">STUDENT10</code>.
+            </p>
+            <div id="offers-student-verify-mount"></div>
+          </div>
+
+          <div class="highlight-panel">
+            <p class="kicker">Loyalty Program</p>
+            <h2 class="section-title" style="font-size: 1.55rem; margin-bottom: 8px;">Golden Beans Rewards</h2>
+            <p class="muted-text">
+              Earn 1 Golden Bean per Rs. 10 spent once your order is delivered, and redeem 100 points for Rs. 1 off at OHO COFFE CO.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. ABOUT US / STORY VIEW ==================== -->
+      <section class="view-panel" data-view="about">
+        <div class="container section-pad">
+          <div class="split-grid story-intro">
+            <div>
+              <p class="kicker">Our story</p>
+              <h1 class="section-title">A neighbourhood café <em>in Lahore.</em></h1>
+              <p>OHO began as a late-night espresso bar on Roastmaster Lane. Writers, students and neighbours would drop in for coffee and stay until closing. We still keep the lights on late.</p>
+              <p>Today we roast our own beans and bake every morning. Stop by for a flat white, pick a pastry from the counter, or take your usual to go.</p>
+              <button type="button" class="btn btn-gold" data-nav="contact">Plan your visit →</button>
+            </div>
+            <img src="./src/assets/images/hero_oho_storefront.jpg" alt="OHO’s ivy-covered café in Lahore" loading="lazy" />
+          </div>
+          <div class="split-grid story-intro">
+            <img src="./src/assets/images/coffee_espresso_crema_1797323510568.jpg" alt="Fresh espresso with a layer of crema" loading="lazy" />
+            <div>
+              <p class="kicker">Inside the roastery</p>
+              <h2 class="section-title">From bean to cup</h2>
+              <p>Our beans come from the highlands of Ethiopia, Colombia and Guatemala. We roast in small batches, tasting for the balance of cocoa, hazelnut and caramel that makes our house espresso.</p>
+              <p>Prefer something cold? We steep our cold brew for 18 hours, then pour it over ice.</p>
+              <button type="button" class="text-link" data-nav="menu">Explore the menu →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. CONTACT US VIEW ==================== -->
+      <section class="view-panel" data-view="contact">
+        <div class="container section-pad">
+          <div class="page-header">
+            <div>
+              <p class="kicker">Visit us</p>
+              <h1 class="section-title">Get in touch</h1>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <form class="surface-card" id="contact-form" novalidate>
+              <div id="contact-success-banner" class="hidden" style="padding: 12px; border-radius: 10px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.4); color: var(--fb-success); font-size: 0.85rem; margin-bottom: 16px;">
+                ✓ Message sent successfully!
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-name">Full Name *</label>
+                <input type="text" id="contact-name" class="input" placeholder="Letters only" />
+                <div class="field-error" id="err-contact-name"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Email *</label>
+                <input type="email" id="contact-email" class="input" placeholder="name@domain.com" />
+                <div class="field-error" id="err-contact-email"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-subject">Subject *</label>
+                <input type="text" id="contact-subject" class="input" placeholder="Subject" />
+                <div class="field-error" id="err-contact-subject"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-message">Message *</label>
+                <textarea id="contact-message" class="textarea" rows="4" placeholder="Your message..."></textarea>
+                <div class="field-error" id="err-contact-message"></div>
+              </div>
+              <button type="submit" class="btn btn-gold">Send Message</button>
+            </form>
+
+            <div class="visit-card">
+              <img src="./src/assets/images/hero_oho_storefront.jpg" loading="lazy" alt="The café on Roastmaster Lane" />
+              <h2>Our Lahore café</h2>
+              <div>
+                <div style="font-weight: 600;">Location</div>
+                <p class="muted-text">42 Roastmaster Lane, Lahore</p>
+              </div>
+              <div>
+                <div style="font-weight: 600;">Hours</div>
+                <p class="muted-text">Mon–Fri: 7:00 AM – 11:00 PM</p>
+                <p class="muted-text">Sat–Sun: 8:00 AM – 12:00 AM</p>
+              </div>
+              <div>
+                <div style="font-weight: 600;">Phone &amp; Email</div>
+                <a href="tel:+923004821904">+92 300 482 1904</a>
+                <a href="mailto:hello@ohocoffe.co">hello@ohocoffe.co</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. LOGIN / SIGN-UP & ACCOUNT VIEW ==================== -->
+      <section class="view-panel" data-view="auth">
+        <div class="container section-pad">
+          <!-- Auth Forms -->
+          <div id="auth-forms-container">
+            <div class="account-photo">
+              <img src="./src/assets/images/hero_four_beans_coffee_1797323509903.jpg" alt="" loading="lazy" />
+              <div><h2>OHO Coffee Club</h2><p>Earn Golden Beans with every order and save your favourites for next time.</p></div>
+            </div>
+            <div class="account-form">
+              <h1>My account</h1>
+              <div class="filter-bar" style="margin-bottom: 22px;">
+                <button type="button" class="filter-tab active" id="tab-login-mode">Sign In</button>
+                <button type="button" class="filter-tab" id="tab-signup-mode">Create Account</button>
+              </div>
+
+              <form id="auth-form" novalidate>
+                <div class="form-group hidden" id="signup-name-group">
+                  <label class="form-label" for="auth-name">Full Name (Letters Only) *</label>
+                  <input type="text" id="auth-name" class="input" placeholder="e.g., Alina Tayyab" />
+                  <div class="field-error" id="err-auth-name"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="auth-email">Email Address *</label>
+                  <input type="email" id="auth-email" class="input" placeholder="name@domain.com" autocomplete="username" />
+                  <div class="field-error" id="err-auth-email"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="auth-password">Password *</label>
+                  <div class="password-wrap">
+                    <input type="password" id="auth-password" class="input" placeholder="Enter your password" />
+                    <button type="button" class="password-eye-btn" data-toggle-pass="auth-password" aria-label="Show password">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                  <div class="field-error" id="err-auth-password"></div>
+                  <div class="rule-list hidden" id="password-rules-checklist">
+                    <span class="rule-item" id="rule-len">• 8+ characters</span>
+                    <span class="rule-item" id="rule-upper">• 1 uppercase (A-Z)</span>
+                    <span class="rule-item" id="rule-lower">• 1 lowercase (a-z)</span>
+                    <span class="rule-item" id="rule-num">• 1 number (0-9)</span>
+                    <span class="rule-item" id="rule-spec">• 1 special (!@#$)</span>
+                  </div>
+                </div>
+
+                <div class="form-group hidden" id="signup-confirm-group">
+                  <label class="form-label" for="auth-confirm">Confirm Password *</label>
+                  <div class="password-wrap">
+                    <input type="password" id="auth-confirm" class="input" placeholder="Re-enter password" />
+                    <button type="button" class="password-eye-btn" data-toggle-pass="auth-confirm" aria-label="Show confirm password">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                  <div class="field-error" id="err-auth-confirm"></div>
+                </div>
+
+                <div class="form-group hidden" id="signup-student-section">
+                  <div style="font-size: 0.78rem; color: var(--fb-gold); font-weight: 600; margin-bottom: 8px;">
+                    University Student? (Optional — Verify for 10% Off Every Order)
+                  </div>
+                  <div id="signup-student-verify-mount"></div>
+                </div>
+
+                <button type="submit" class="btn btn-gold" id="auth-submit-btn" style="width: 100%; margin-top: 6px;">
+                  Sign In to Account
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Logged-in Member Dashboard -->
+          <div id="member-dashboard" class="hidden">
+            <div class="page-header">
+              <div>
+                <p class="kicker">Member Lounge</p>
+                <h1 class="section-title" id="member-name-heading">Welcome</h1>
+                <p class="muted-text" id="member-email-sub"></p>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-gold btn-sm hidden" id="member-open-admin-btn" data-nav="admin">Open Admin Portal →</button>
+                <button type="button" class="btn btn-outline btn-sm" id="logout-btn">Sign Out</button>
+              </div>
+            </div>
+
+            <div class="surface-card" style="margin-bottom: 24px;">
+              <h2 style="font-size: 1.2rem; margin-bottom: 10px;">Student Privilege Status</h2>
+              <div id="member-student-verify-mount"></div>
+            </div>
+
+            <div class="grid-3" style="margin-bottom: 28px;">
+              <div class="surface-card">
+                <div style="font-size: 0.78rem; color: var(--fb-gold-muted);">Golden Beans Balance</div>
+                <div class="font-mono-num gold-text" id="member-points-bal" style="font-size: 2rem; font-weight: 700;">0 pts</div>
+                <div style="font-size: 0.74rem; color: var(--fb-muted);">100 pts = Rs. 1 discount (credited on delivery)</div>
+              </div>
+              <div class="surface-card">
+                <div style="font-size: 0.78rem; color: var(--fb-gold-muted);">Lifetime Points Earned</div>
+                <div class="font-mono-num" id="member-points-earned" style="font-size: 2rem; font-weight: 700;">0 pts</div>
+              </div>
+              <div class="surface-card">
+                <div style="font-size: 0.78rem; color: var(--fb-gold-muted);">Orders Placed</div>
+                <div class="font-mono-num" id="member-orders-count" style="font-size: 2rem; font-weight: 700;">0</div>
+              </div>
+            </div>
+
+            <div class="surface-card">
+              <h2 style="margin-bottom: 16px;">Order History &amp; Quick Reorder</h2>
+              <div id="member-orders-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. CHECKOUT & DELIVERY VIEW ==================== -->
+      <section class="view-panel" data-view="checkout">
+        <div class="container section-pad">
+          <div id="checkout-empty" class="surface-card hidden" style="text-align: center; padding: 56px 24px;">
+            <h1 class="section-title" style="margin-bottom: 10px;">Your Cart Is Empty</h1>
+            <p class="muted-text" style="margin-bottom: 20px;">Add your favorite coffees or bakery items before checking out.</p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+              <button type="button" class="btn btn-gold" data-nav="menu">Browse Menu</button>
+              <button type="button" class="btn btn-outline" data-nav="customize">← Back to Customize</button>
+            </div>
+          </div>
+
+          <div id="checkout-form-wrapper">
+            <div class="page-header">
+              <div>
+                <p class="kicker">Address &amp; Payment</p>
+                <h1 class="section-title">Checkout</h1>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-nav="customize" id="checkout-back-customize-btn">
+                ← Back to Customize
+              </button>
+            </div>
+
+            <form id="checkout-form" class="customizer-layout" novalidate>
+              <!-- Left Column: Delivery & Payment -->
+              <div style="display: flex; flex-direction: column; gap: 24px;">
+                <div class="surface-card">
+                  <h2 style="margin-bottom: 18px;">Delivery Address</h2>
+                  <div class="grid-2" style="gap: 14px;">
+                    <div class="form-group">
+                      <label class="form-label" for="del-name">Full Name (Letters Only) *</label>
+                      <input type="text" id="del-name" class="input" placeholder="e.g., Hafsa Mubasher" />
+                      <div class="field-error" id="err-del-name"></div>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="del-phone">Phone Number (11 Digits, 03XXXXXXXXX) *</label>
+                      <input type="tel" id="del-phone" class="input font-mono-num" value="03" maxlength="11" inputmode="numeric" placeholder="03001234567" />
+                      <div class="field-error" id="err-del-phone"></div>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="del-email">Email Address *</label>
+                    <input type="email" id="del-email" class="input" placeholder="name@domain.com" />
+                    <div class="field-error" id="err-del-email"></div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="del-address">House / Street Address *</label>
+                    <input type="text" id="del-address" class="input" placeholder="House 14, Street 6, Gulberg III" />
+                    <div class="field-error" id="err-del-address"></div>
+                  </div>
+                  <div class="grid-2" style="gap: 14px;">
+                    <div class="form-group">
+                      <label class="form-label" for="del-city">City (Letters Only) *</label>
+                      <input type="text" id="del-city" class="input" placeholder="Lahore" />
+                      <div class="field-error" id="err-del-city"></div>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="del-postal">Postal Code (Digits Only) *</label>
+                      <input type="text" id="del-postal" class="input" placeholder="54000" />
+                      <div class="field-error" id="err-del-postal"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="surface-card">
+                  <h2 style="margin-bottom: 8px;">Payment Method</h2>
+                  <p class="muted-text" style="font-size: 0.8rem; margin-bottom: 16px;">
+                    Tax is automatically calculated according to your payment selection.
+                  </p>
+                  <div class="option-grid-2">
+                    <button type="button" class="choice-tile soft-selected" id="pay-online-btn" aria-pressed="true" aria-controls="demo-card">
+                      <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                        <strong>Online Payment</strong>
+                        <span class="font-mono-num" style="color: var(--fb-success); font-size: 0.78rem;">8% Tax</span>
+                      </div>
+                      <span style="font-size: 0.76rem; color: var(--fb-beige);">Demo card · No charge</span>
+                    </button>
+
+                    <button type="button" class="choice-tile" id="pay-cod-btn" aria-pressed="false">
+                      <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                        <strong>Cash on Delivery (COD)</strong>
+                        <span class="font-mono-num gold-text" style="font-size: 0.78rem;">16% Tax</span>
+                      </div>
+                      <span style="font-size: 0.76rem; color: var(--fb-beige);">Pay cash at doorstep (16% tax).</span>
+                    </button>
+                  </div>
+                  <fieldset id="demo-card" hidden disabled aria-labelledby="demo-card-title" aria-describedby="demo-card-note">
+                    <div class="demo-card-header">
+                      <h3 id="demo-card-title">Test card details</h3>
+                      <button type="button" id="fill-demo-card" class="btn btn-outline btn-sm">Fill test card</button>
+                    </div>
+                    <p id="demo-card-note">Use only the sample details shown below. This places an order without charging a card. Never enter real card details.</p>
+                    <label class="form-label" for="demo-holder">Name on card</label>
+                    <input class="input" id="demo-holder" type="text" autocomplete="off" placeholder="Test Customer" required />
+                    <label class="form-label" for="demo-number">Card number</label>
+                    <input class="input" id="demo-number" type="text" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" required />
+                    <div class="demo-card-pair">
+                      <div>
+                        <label class="form-label" for="demo-expiry">Expiry (MM/YY)</label>
+                        <input class="input" id="demo-expiry" type="text" inputmode="numeric" autocomplete="off" placeholder="12/34" required />
+                      </div>
+                      <div>
+                        <label class="form-label" for="demo-cvv">CVV</label>
+                        <input class="input" id="demo-cvv" type="password" inputmode="numeric" autocomplete="off" placeholder="123" required />
+                      </div>
+                    </div>
+                    <p id="demo-card-error" class="field-error" role="alert"></p>
+                  </fieldset>
+                </div>
+              </div>
+
+              <!-- Right Column: Summary -->
+              <div class="surface-card checkout-summary">
+                <h2 style="margin-bottom: 16px;">Order Summary</h2>
+                <div id="checkout-items-list" style="display: flex; flex-direction: column; gap: 10px; max-height: 280px; overflow-y: auto; margin-bottom: 16px;"></div>
+
+                <div id="checkout-coupon-reminder" class="reminder-banner"></div>
+                <div id="checkout-student-verify-mount" class="hidden" style="margin-bottom: 14px;"></div>
+
+                <div style="display: flex; gap: 8px; margin-bottom: 6px;">
+                  <input type="text" id="checkout-coupon-input" aria-label="Coupon code" class="input" placeholder="Coupon code" style="padding: 8px 12px; font-size: 0.8rem;" />
+                  <button type="button" class="btn btn-outline btn-sm" id="checkout-coupon-apply">Apply</button>
+                </div>
+                <div style="font-size: 0.72rem; color: var(--fb-muted); margin-bottom: 14px;">
+                  Enter your code in capital letters.
+                </div>
+
+                <button type="button" class="choice-tile hidden" id="checkout-loyalty-toggle" style="width: 100%; padding: 9px 12px; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                  <span id="checkout-loyalty-label">Use Loyalty Points</span>
+                  <span class="font-mono-num gold-text" id="checkout-loyalty-val">Use</span>
+                </button>
+
+                <div style="border-top: 1px solid var(--fb-border); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem;">
+                  <div style="display: flex; justify-content: space-between; color: var(--fb-beige);">
+                    <span>Subtotal</span>
+                    <span class="font-mono-num" id="co-subtotal">Rs. 0</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; color: var(--fb-success);" id="co-coupon-row" class="hidden">
+                    <span>Coupon Discount</span>
+                    <span class="font-mono-num" id="co-coupon-disc">-Rs. 0</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; color: var(--fb-gold);" id="co-loyalty-row" class="hidden">
+                    <span>Loyalty Discount</span>
+                    <span class="font-mono-num" id="co-loyalty-disc">-Rs. 0</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; color: var(--fb-beige);">
+                    <span id="co-tax-label">Tax (8% Online)</span>
+                    <span class="font-mono-num" id="co-tax-amt">Rs. 0</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; color: var(--fb-beige);">
+                    <span>Delivery Charges</span>
+                    <span class="font-mono-num" id="co-delivery-amt">Rs. 150</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; padding-top: 10px; border-top: 1px solid var(--fb-border);">
+                    <span>Order total</span>
+                    <span class="font-mono-num gold-text" id="co-final-total">Rs. 0</span>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 18px;" id="place-order-btn">
+                  Confirm &amp; Place Order
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Confirmation Card -->
+          <div id="checkout-confirmation" class="surface-card hidden" style="max-width: 680px; margin: 0 auto; text-align: center; padding: 38px;">
+            <div style="font-size: 2.5rem; color: var(--fb-success); margin-bottom: 10px;">✓</div>
+            <p class="kicker">Order Placed</p>
+            <h1 class="section-title" id="conf-heading" style="margin-bottom: 8px;">Thank You!</h1>
+            <p class="muted-text" id="conf-sub" style="margin-bottom: 22px;"></p>
+            <div id="conf-receipt" style="text-align: left; background: var(--fb-bg); border: 1px solid var(--fb-border); border-radius: 14px; padding: 20px; margin-bottom: 22px; font-size: 0.86rem;"></div>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+              <button type="button" class="btn btn-gold" id="conf-track-btn">Track This Order</button>
+              <button type="button" class="btn btn-outline" data-nav="menu">Back to Menu</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 9. ORDER TRACKING VIEW ==================== -->
+      <section class="view-panel" data-view="track">
+        <div class="container section-pad">
+          <div class="page-header">
+            <div>
+              <p class="kicker">Delivery</p>
+              <h1 class="section-title">Track your order</h1>
+            </div>
+          </div>
+
+          <form id="track-form" style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+            <input type="text" id="track-input" aria-label="Order ID" class="input font-mono-num" placeholder="Order ID (e.g., OHO-1042)" style="flex: 1; min-width: 220px;" />
+            <button type="submit" class="btn btn-gold">Track</button>
+          </form>
+
+          <div id="track-quick-ids" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;"></div>
+          <div id="track-result-container"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 10. ADMIN DASHBOARD VIEW (ROLE-PROTECTED) ==================== -->
+      <section class="view-panel adm-view" data-view="admin">
+        <div id="admin-access-gate" class="adm-gate">
+          <div class="adm-cover">
+            <div class="adm-logo">OHO <span>Coffe Co.</span></div>
+          </div>
+          <div class="adm-login">
+            <button type="button" class="adm-link" data-nav="home">
+              <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to store
+            </button>
+            <form id="admin-login-form" novalidate>
+              <div class="adm-eyebrow">OHO Coffe Co. &nbsp; / &nbsp; Staff</div>
+              <h1>Admin sign in</h1>
+              <p id="adm-login-note"></p>
+              <label for="admin-login-email">Email address</label>
+              <input type="email" id="admin-login-email" placeholder="name@ohocoffe.co" autocomplete="username" required />
+              <label for="admin-login-password">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="admin-login-password" placeholder="Enter your password" autocomplete="current-password" required />
+                <button type="button" class="password-eye-btn" data-toggle-pass="admin-login-password" aria-label="Show password">
+                  <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="field-error" id="err-admin-login" role="alert"></div>
+              <button type="submit" class="adm-btn adm-primary">Sign in <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            </form>
+          </div>
+        </div>
+
+        <div id="admin-authorized-panel" class="adm-shell hidden">
+          <aside class="adm-sidebar">
+            <div class="adm-logo">OHO <span>Coffe Co.</span></div>
+            <nav id="admin-tabs" aria-label="Admin">
+              <div class="adm-eyebrow">Workspace</div>
+              <button type="button" data-admin-tab="analytics">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                Overview
+              </button>
+              <button type="button" data-admin-tab="orders">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16l1 12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></svg>
+                Orders <span id="adm-badge-orders"></span>
+              </button>
+              <button type="button" data-admin-tab="messages">
+                <svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+                Inbox <span id="adm-badge-messages"></span>
+              </button>
+              <div class="adm-eyebrow">Inventory</div>
+              <button type="button" data-admin-tab="products">
+                <svg viewBox="0 0 24 24"><path d="M3 8h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zm14 1h2a3 3 0 1 1 0 6h-2M6 2v2m4-2v2m4-2v2"/></svg>
+                Menu <span id="adm-badge-products"></span>
+              </button>
+              <button type="button" data-admin-tab="materials">
+                <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5"/></svg>
+                Materials <span id="adm-badge-materials"></span>
+              </button>
+            </nav>
+            <button type="button" class="adm-store" data-nav="home">
+              <svg viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 8l2-5h16l2 5a3.33 3.33 0 0 1-6.67 0 3.33 3.33 0 0 1-6.66 0A3.33 3.33 0 0 1 2 8ZM9 21v-6h6v6"/></svg>View store
+              <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+            </button>
+            <div class="adm-account">
+              <span class="adm-avatar" id="adm-initials" aria-hidden="true"></span>
+              <div>Administrator<small id="adm-email"></small></div>
+              <button id="admin-logout-btn" type="button" aria-label="Sign out" title="Sign out">
+                <svg viewBox="0 0 24 24"><path d="M10 4H4v16h6m-1-8h13m-5-5 5 5-5 5"/></svg>
+              </button>
+            </div>
+          </aside>
+          <div class="adm-workspace">
+            <header class="adm-topbar">
+              <div>
+                <h1 id="adm-header-title"></h1>
+                <p id="adm-subtitle"></p>
+              </div>
+              <div class="adm-actions">
+                <span id="adm-db-status"></span>
+                <button type="button" class="adm-btn" id="admin-refresh-btn" aria-label="Refresh data">
+                  <svg viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M4 9a8.5 8.5 0 0 1 14-3l3 4M3 14l3 4a8.5 8.5 0 0 0 14-3"/></svg>
+                  <span>Refresh</span>
+                </button>
+                <button type="button" class="adm-btn adm-primary" id="adm-add" hidden>+ Add item</button>
+              </div>
+            </header>
+            <div id="admin-content-area"></div>
+          </div>
+          <dialog id="adm-new-item" aria-labelledby="adm-new-title">
+            <form id="admin-add-product-form">
+              <h2 id="adm-new-title">Add menu item</h2>
+              <label for="adm-prod-name">Item name</label>
+              <input id="adm-prod-name" required minlength="2" maxlength="120" placeholder="e.g. Cardamom cortado" autofocus />
+              <label for="adm-prod-cat">Category</label>
+              <select id="adm-prod-cat">
+                <option>Espresso</option><option>Hot Classics</option><option>Signature</option>
+                <option>Iced &amp; Cold</option><option>Bakery &amp; Bites</option>
+              </select>
+              <div class="adm-form-pair">
+                <div><label for="adm-prod-price">Price (Rs.)</label><input type="number" id="adm-prod-price" value="580" min="100" required /></div>
+                <div><label for="adm-prod-stock">Initial stock</label><input type="number" id="adm-prod-stock" value="50" min="1" required /></div>
+              </div>
+              <p class="field-error" role="alert" id="adm-add-error"></p>
+              <div class="adm-actions">
+                <button type="button" class="adm-btn" id="adm-cancel">Cancel</button>
+                <button type="submit" class="adm-btn adm-primary">Add item</button>
+              </div>
+            </form>
+          </dialog>
+        </div>
+      </section>
+
+      <!-- ==================== 11. GUEST REVIEWS VIEW ==================== -->
+      <section class="view-panel" data-view="reviews">
+        <div class="container section-pad">
+          <div class="page-header">
+            <div>
+              <p class="kicker">From our guests</p>
+              <h1 class="section-title">Café reviews</h1>
+            </div>
+            <div id="reviews-summary-badge" class="font-mono-num gold-text" style="font-size: 0.95rem;"></div>
+          </div>
+
+          <div class="grid-3" id="reviews-page-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+    <div class="drawer-backdrop" id="cart-backdrop"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart">
+      <div class="drawer-header">
+        <h2 style="font-size: 1.25rem;">Your cart</h2>
+        <button type="button" id="close-cart-btn" aria-label="Close Cart" style="padding: 6px; display: inline-flex; align-items: center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-body" id="cart-drawer-body"></div>
+
+      <div class="drawer-footer hidden" id="cart-drawer-footer">
+        <form id="cart-coupon-form" style="display: flex; gap: 8px;">
+          <input type="text" id="cart-coupon-input" aria-label="Coupon code" class="input" placeholder="Coupon code" style="padding: 8px 12px; font-size: 0.78rem;" />
+          <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+        </form>
+        <div id="cart-coupon-feedback" style="font-size: 0.74rem;"></div>
+
+        <button type="button" class="choice-tile hidden" id="cart-loyalty-toggle" style="padding: 8px 12px; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center;">
+          <span id="cart-loyalty-label">Redeem Loyalty Beans</span>
+          <span class="font-mono-num gold-text" id="cart-loyalty-val">Use</span>
+        </button>
+
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem;">
+          <div style="display: flex; justify-content: space-between; color: var(--fb-beige);">
+            <span>Subtotal</span>
+            <span class="font-mono-num" id="cart-subtotal">Rs. 0</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; color: var(--fb-success);" id="cart-discount-row" class="hidden">
+            <span>Discount</span>
+            <span class="font-mono-num" id="cart-discount-val">-Rs. 0</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; color: var(--fb-beige);">
+            <span>Delivery</span>
+            <span class="font-mono-num" id="cart-delivery">Rs. 150</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1rem; padding-top: 8px; border-top: 1px solid var(--fb-border);">
+            <span>Estimated Total</span>
+            <span class="font-mono-num gold-text" id="cart-total">Rs. 0</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-gold" id="cart-checkout-btn" style="width: 100%;">
+          Go to checkout →
+        </button>
+      </div>
+    </aside>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <button type="button" class="brand-wordmark" data-nav="home" aria-label="Home"><span class="brand-main">OHO</span><span class="brand-sub">COFFE CO.</span></button>
+            <p>Small-batch coffee &amp; fresh bakes.<br>42 Roastmaster Lane, Lahore</p>
+          </div>
+          <div>
+            <h2>Explore</h2>
+            <button data-nav="menu">Our menu</button>
+            <button data-nav="customize">Build your cup</button>
+            <button data-nav="offers">Offers &amp; rewards</button>
+            <button data-nav="about">Our story</button>
+          </div>
+          <div>
+            <h2>Need a hand?</h2>
+            <button data-nav="track">Track order</button>
+            <button data-nav="auth">My account</button>
+            <button data-nav="reviews" id="footer-reviews-btn">Guest reviews</button>
+            <button data-nav="contact">Contact us</button>
+          </div>
+          <div>
+            <h2>Visit the café</h2>
+            <p>Mon – Fri &nbsp; 7 am – 11 pm<br>Sat – Sun &nbsp; 8 am – midnight</p>
+            <a href="mailto:hello@ohocoffe.co">hello@ohocoffe.co</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 OHO COFFE CO.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- DELIVERED ORDER REVIEW MODAL (OPTIONAL) -->
+    <div class="modal-backdrop hidden" id="review-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+      <div class="review-modal">
+        <button type="button" class="modal-close-btn" id="review-modal-close" aria-label="Dismiss review prompt">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <p class="kicker">Order Delivered</p>
+        <h2 id="review-modal-title" style="font-size: 1.5rem; margin-bottom: 4px;">Rate Your Order</h2>
+        <p class="muted-text" id="review-modal-order-info" style="font-size: 0.82rem;"></p>
+
+        <div class="star-rating-row" id="review-star-picker" role="group" aria-label="Star Rating">
+          <button type="button" class="star-btn" data-review-star="1" aria-label="1 star">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 8.5L22 9.3L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>
+          </button>
+          <button type="button" class="star-btn" data-review-star="2" aria-label="2 stars">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 8.5L22 9.3L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>
+          </button>
+          <button type="button" class="star-btn" data-review-star="3" aria-label="3 stars">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 8.5L22 9.3L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>
+          </button>
+          <button type="button" class="star-btn" data-review-star="4" aria-label="4 stars">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 8.5L22 9.3L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>
+          </button>
+          <button type="button" class="star-btn" data-review-star="5" aria-label="5 stars">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 8.5L22 9.3L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>
+          </button>
+        </div>
+        <div class="field-error" id="err-review-rating"></div>
+
+        <div class="form-group" style="margin-top: 8px;">
+          <label class="form-label" for="review-desc">Review Description (Optional)</label>
+          <textarea id="review-desc" class="textarea" rows="3" placeholder="Tell us what you liked (optional)..."></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="review-skip-btn">Not Now</button>
+          <button type="button" class="btn btn-gold btn-sm" id="review-submit-btn">Submit Review</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST & BACK TO TOP -->
+    <div class="toast" id="toast" role="status"></div>
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+    <script defer src="./src/js/data.js"></script>
+    <script defer src="./src/js/validation.js"></script>
+    <script defer src="./src/js/admin.js"></script>
+    <script defer src="./src/js/app.js"></script>
+  </body>
+</html>
