@@ -269,10 +269,23 @@ function hasPhoneUsedFirstOrder(rawPhone) {
   return state.orders.some((o) => normalizePhone(o.delivery?.phone) === norm);
 }
 
+function syncPhoneInputs(phone, sourceEl = null) {
+  for (const id of ['del-phone', 'cart-coupon-phone']) {
+    const el = document.getElementById(id);
+    if (el && el !== sourceEl && el.value !== phone) {
+      el.value = phone;
+    }
+  }
+}
+
 function getActiveCheckoutPhone() {
-  const typed = document.getElementById('del-phone')?.value || '';
+  const delVal = document.getElementById('del-phone')?.value || '';
+  const cartVal = document.getElementById('cart-coupon-phone')?.value || '';
   const user = getCurrentUser();
-  return typed || state.deliveryDraft.phone || user?.phone || '';
+  if (state.activeView === 'checkout' && delVal) return delVal;
+  if (cartVal && cartVal.length > 2) return cartVal;
+  if (delVal && delVal.length > 2) return delVal;
+  return state.deliveryDraft.phone || user?.phone || cartVal || delVal || '';
 }
 
 function persistAll() {
@@ -628,6 +641,29 @@ function updateCartItemQty(cartItemId, delta) {
   renderAll();
 }
 
+function setProductQtyOnSpot(productId, targetQty, skipMenuRender = false) {
+  const product = state.products.find((p) => p.id === productId);
+  if (!product) return getProductQtyInCart(productId);
+  const idx = state.cart.findIndex((i) => i.productId === productId);
+  if (idx === -1) return 0;
+
+  const otherQty = getProductQtyInCart(productId) - state.cart[idx].quantity;
+  const minAllowed = Math.max(1, otherQty + 1);
+  const clampedTotal = Math.max(minAllowed, Math.min(product.stock, targetQty));
+  state.cart[idx].quantity = Math.max(1, clampedTotal - otherQty);
+
+  persistAll();
+  scheduleCartSync();
+  renderNavbar();
+  renderCartDrawer();
+  renderCheckout();
+  if (!skipMenuRender) {
+    renderMenu();
+    renderHome();
+  }
+  return getProductQtyInCart(productId);
+}
+
 function updateProductQtyOnSpot(productId, delta) {
   const product = state.products.find((p) => p.id === productId);
   if (!product) return;
@@ -650,6 +686,29 @@ function updateProductQtyOnSpot(productId, delta) {
   persistAll();
   scheduleCartSync();
   renderAll();
+}
+
+function setProductQtyOnSpot(productId, targetQty, skipMenuRender = false) {
+  const product = state.products.find((p) => p.id === productId);
+  if (!product) return getProductQtyInCart(productId);
+  const idx = state.cart.findIndex((i) => i.productId === productId);
+  if (idx === -1) return 0;
+
+  const otherQty = getProductQtyInCart(productId) - state.cart[idx].quantity;
+  const minAllowed = Math.max(1, otherQty + 1);
+  const clampedTotal = Math.max(minAllowed, Math.min(product.stock, targetQty));
+  state.cart[idx].quantity = Math.max(1, clampedTotal - otherQty);
+
+  persistAll();
+  scheduleCartSync();
+  renderNavbar();
+  renderCartDrawer();
+  renderCheckout();
+  if (!skipMenuRender) {
+    renderMenu();
+    renderHome();
+  }
+  return getProductQtyInCart(productId);
 }
 
 function removeCartItem(cartItemId) {
@@ -714,7 +773,7 @@ function getCartTotals(paymentMethod = state.paymentMethod) {
   };
 }
 
-function applyCouponCode(rawCode, explicitPhone = null) {
+async function applyCouponCode(rawCode, explicitPhone = null) {
   // Exact uppercase check: do NOT auto-convert lowercase or mixed-case input
   const code = String(rawCode || '').trim();
   if (!code) return { ok: false, message: 'Please enter a coupon code.' };
@@ -730,13 +789,35 @@ function applyCouponCode(rawCode, explicitPhone = null) {
   }
 
   if (found.code === 'FIRST20') {
-    const phone = explicitPhone !== null ? explicitPhone : getActiveCheckoutPhone();
-    if (hasPhoneUsedFirstOrder(phone || '')) {
+    const rawPhone = String(explicitPhone !== null ? explicitPhone : getActiveCheckoutPhone() || '').trim();
+    const phoneErr = validatePhone(rawPhone);
+    if (phoneErr) {
+      return {
+        ok: false,
+        needsPhone: true,
+        message: phoneErr,
+      };
+    }
+    let used = hasPhoneUsedFirstOrder(rawPhone);
+    if (!used && state.apiOnline) {
+      try {
+        const check = await apiFetch('/orders/check-first-phone', {
+          method: 'POST',
+          body: JSON.stringify({ phone: rawPhone }),
+        });
+        used = Boolean(check?.used);
+      } catch {
+        // Fall back to local check if request fails
+      }
+    }
+    if (used) {
       return {
         ok: false,
         message: 'FIRST20 is valid on first orders only — this account or phone number already placed an order.',
       };
     }
+    state.deliveryDraft.phone = rawPhone;
+    syncPhoneInputs(rawPhone);
   }
 
   if (found.code === 'STUDENT10') {
@@ -751,6 +832,18 @@ function applyCouponCode(rawCode, explicitPhone = null) {
   }
 
   state.appliedCoupon = found;
+  const cartPhoneInp = document.getElementById('cart-coupon-phone');
+  if (cartPhoneInp && document.activeElement !== cartPhoneInp) {
+    const activeUser = getCurrentUser();
+    const acctPhone = activeUser?.role === 'customer' ? activeUser.phone : '';
+    const saved =
+      state.deliveryDraft.phone && state.deliveryDraft.phone.length > 2
+        ? state.deliveryDraft.phone
+        : acctPhone || state.deliveryDraft.phone || '';
+    const sanitized = saved ? sanitizePakistaniPhoneInput(saved) : '03';
+    cartPhoneInp.value = sanitized.startsWith('03') ? sanitized : '03';
+  }
+
   const cartFb = document.getElementById('cart-coupon-feedback');
   if (cartFb) delete cartFb.dataset.hasError;
   persistAll();
@@ -807,7 +900,7 @@ function renderCoffeeCardHTML(product) {
             qty > 0
               ? `<div class="qty-stepper">
                   <button type="button" class="qty-btn" data-action="spot-minus" data-id="${escapeHtml(product.id)}" aria-label="Decrease ${escapeHtml(product.name)}">-</button>
-                  <span class="qty-val">${qty}</span>
+                  <input type="number" class="qty-val qty-input" data-action="spot-qty-input" data-id="${escapeHtml(product.id)}" value="${qty}" min="1" max="${Math.max(1, product.stock)}" inputmode="numeric" aria-label="Enter quantity for ${escapeHtml(product.name)}" />
                   <button type="button" class="qty-btn plus" data-action="spot-plus" data-id="${escapeHtml(product.id)}" aria-label="Increase ${escapeHtml(product.name)}" ${atStockLimit ? 'disabled title="Stock limit reached"' : ''}>+</button>
                 </div>`
               : `<button type="button" class="btn btn-gold btn-sm" data-action="add-cart" data-id="${escapeHtml(product.id)}" ${product.stock <= 0 ? 'disabled' : ''}>
@@ -1318,6 +1411,18 @@ function renderCartDrawer() {
     discRow.classList.add('hidden');
   }
 
+  const cartPhoneInp = document.getElementById('cart-coupon-phone');
+  if (cartPhoneInp && document.activeElement !== cartPhoneInp) {
+    const activeUser = getCurrentUser();
+    const acctPhone = activeUser?.role === 'customer' ? activeUser.phone : '';
+    const saved =
+      state.deliveryDraft.phone && state.deliveryDraft.phone.length > 2
+        ? state.deliveryDraft.phone
+        : acctPhone || state.deliveryDraft.phone || '';
+    const sanitized = saved ? sanitizePakistaniPhoneInput(saved) : '03';
+    cartPhoneInp.value = sanitized.startsWith('03') ? sanitized : '03';
+  }
+
   const cartFb = document.getElementById('cart-coupon-feedback');
   if (cartFb) {
     if (state.appliedCoupon) {
@@ -1501,8 +1606,7 @@ function renderCheckoutReminder() {
   if (!reminderEl) return;
 
   const phone = getActiveCheckoutPhone();
-  const norm = normalizePhone(phone);
-  const phoneReady = norm.length >= 10;
+  const phoneReady = /^03[0-9]{9}$/.test(String(phone || '').trim());
   const usedFirst = phoneReady && hasPhoneUsedFirstOrder(phone);
   const stuVerified = isStudentVerified();
 
@@ -1913,12 +2017,45 @@ document.addEventListener('click', (e) => {
       state.customizer.productId = id;
       navigateTo('customize');
     } else if (action === 'apply-coupon-quick') {
-      const res = applyCouponCode(actionEl.dataset.code);
-      showToast(res.ok ? 'success' : 'error', res.message);
-      if (res.ok && state.cart.length > 0 && state.activeView !== 'checkout') openCart();
+      const codeToApply = actionEl.dataset.code;
+      applyCouponCode(codeToApply).then((res) => {
+        showToast(res.ok ? 'success' : 'error', res.message);
+        if (res.ok && state.cart.length > 0 && state.activeView !== 'checkout') {
+          openCart();
+        } else if (!res.ok && res.needsPhone) {
+          if (state.activeView === 'checkout') {
+            const errPhoneEl = document.getElementById('err-del-phone');
+            if (errPhoneEl) errPhoneEl.textContent = res.message;
+            document.getElementById('del-phone')?.focus();
+          } else if (state.cart.length > 0) {
+            openCart();
+            const cartCodeInp = document.getElementById('cart-coupon-input');
+            if (cartCodeInp && !cartCodeInp.value) cartCodeInp.value = codeToApply;
+            const fb = document.getElementById('cart-coupon-feedback');
+            if (fb) {
+              fb.dataset.hasError = '1';
+              fb.style.color = 'var(--fb-error)';
+              fb.textContent = res.message;
+            }
+            document.getElementById('cart-coupon-phone')?.focus();
+          }
+        }
+      });
     } else if (action === 'remove-coupon') {
       state.appliedCoupon = null;
-      const cartFb = document.getElementById('cart-coupon-feedback');
+      const cartPhoneInp = document.getElementById('cart-coupon-phone');
+  if (cartPhoneInp && document.activeElement !== cartPhoneInp) {
+    const activeUser = getCurrentUser();
+    const acctPhone = activeUser?.role === 'customer' ? activeUser.phone : '';
+    const saved =
+      state.deliveryDraft.phone && state.deliveryDraft.phone.length > 2
+        ? state.deliveryDraft.phone
+        : acctPhone || state.deliveryDraft.phone || '';
+    const sanitized = saved ? sanitizePakistaniPhoneInput(saved) : '03';
+    cartPhoneInp.value = sanitized.startsWith('03') ? sanitized : '03';
+  }
+
+  const cartFb = document.getElementById('cart-coupon-feedback');
       if (cartFb) delete cartFb.dataset.hasError;
       persistAll();
       renderAll();
@@ -2537,17 +2674,59 @@ document.getElementById('cust-add-btn')?.addEventListener('click', () => {
   if (ok) openCart();
 });
 
+// Menu card direct quantity digit input
+document.addEventListener('input', (e) => {
+  const qtyEl = e.target.closest('[data-action="spot-qty-input"]');
+  if (!qtyEl) return;
+  const id = qtyEl.dataset.id;
+  const prod = state.products.find((p) => p.id === id);
+  if (!prod) return;
+  const raw = String(qtyEl.value || '').replace(/\D/g, '');
+  if (!raw) return;
+  let parsed = parseInt(raw, 10);
+  if (isNaN(parsed) || parsed < 1) parsed = 1;
+  if (prod.stock <= 0) {
+    qtyEl.value = '1';
+    showToast('error', `${prod.name} is currently out of stock.`);
+    return;
+  }
+  if (parsed > prod.stock) {
+    parsed = prod.stock;
+    qtyEl.value = String(prod.stock);
+    showToast('error', `Only ${prod.stock} ${prod.name} available in stock — cannot exceed available stock.`);
+  } else if (qtyEl.value !== String(parsed)) {
+    qtyEl.value = String(parsed);
+  }
+  const updatedQty = setProductQtyOnSpot(id, parsed, true);
+  const plusBtn = qtyEl.parentElement?.querySelector('[data-action="spot-plus"]');
+  if (plusBtn) plusBtn.disabled = updatedQty >= prod.stock;
+});
+
+document.addEventListener('focusout', (e) => {
+  const qtyEl = e.target.closest('[data-action="spot-qty-input"]');
+  if (!qtyEl) return;
+  const id = qtyEl.dataset.id;
+  const currentQty = getProductQtyInCart(id);
+  if (!qtyEl.value || Number(qtyEl.value) < 1) {
+    qtyEl.value = String(Math.max(1, currentQty));
+  }
+  renderMenu();
+  renderHome();
+});
+
 // Cart & Checkout Coupons
-document.getElementById('cart-coupon-form')?.addEventListener('submit', (e) => {
+document.getElementById('cart-coupon-form')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const inp = document.getElementById('cart-coupon-input');
+  const phoneInp = document.getElementById('cart-coupon-phone');
   const fb = document.getElementById('cart-coupon-feedback');
-  const res = applyCouponCode(inp.value);
+  const res = await applyCouponCode(inp.value, phoneInp ? phoneInp.value : null);
   if (fb) {
     if (!res.ok) {
       fb.dataset.hasError = '1';
       fb.style.color = 'var(--fb-error)';
       fb.textContent = res.message;
+      if (res.needsPhone) phoneInp?.focus();
     } else {
       delete fb.dataset.hasError;
       inp.value = '';
@@ -2555,45 +2734,89 @@ document.getElementById('cart-coupon-form')?.addEventListener('submit', (e) => {
   }
 });
 
-document.getElementById('checkout-coupon-apply')?.addEventListener('click', () => {
+document.getElementById('checkout-coupon-apply')?.addEventListener('click', async () => {
   const inp = document.getElementById('checkout-coupon-input');
-  const res = applyCouponCode(inp.value, document.getElementById('del-phone')?.value || '');
+  const phoneInp = document.getElementById('del-phone');
+  const res = await applyCouponCode(inp.value, phoneInp?.value || '');
   showToast(res.ok ? 'success' : 'error', res.message);
-  if (res.ok) inp.value = '';
+  if (res.ok) {
+    inp.value = '';
+  } else if (res.needsPhone) {
+    const errPhoneEl = document.getElementById('err-del-phone');
+    if (errPhoneEl) errPhoneEl.textContent = res.message;
+    phoneInp?.focus();
+  }
 });
 
-const delPhoneInput = document.getElementById('del-phone');
-delPhoneInput?.addEventListener('focus', (e) => {
-  if (!e.target.value || !e.target.value.startsWith('03')) {
-    e.target.value = '03';
-  }
-});
-delPhoneInput?.addEventListener('keydown', (e) => {
-  const start = e.target.selectionStart ?? 0;
-  const end = e.target.selectionEnd ?? 0;
-  if (
-    (e.key === 'Backspace' && start <= 2 && end <= 2) ||
-    (e.key === 'Delete' && start < 2)
-  ) {
-    e.preventDefault();
-  }
-});
-delPhoneInput?.addEventListener('input', (e) => {
-  const sanitized = sanitizePakistaniPhoneInput(e.target.value);
-  if (e.target.value !== sanitized) {
-    e.target.value = sanitized;
-  }
-  state.deliveryDraft.phone = sanitized;
-  if (state.appliedCoupon?.code === 'FIRST20' && hasPhoneUsedFirstOrder(sanitized)) {
-    state.appliedCoupon = null;
-    persistAll();
-    renderCheckout();
-    showToast('error', 'FIRST20 removed: this account or phone number already has a previous order.');
-  } else {
-    persistAll();
-    renderCheckoutReminder();
-  }
-});
+function attachPhoneInputGuard(inputEl) {
+  if (!inputEl) return;
+  inputEl.addEventListener('focus', (e) => {
+    if (!e.target.value || !e.target.value.startsWith('03')) {
+      e.target.value = '03';
+    }
+  });
+  inputEl.addEventListener('keydown', (e) => {
+    const start = e.target.selectionStart ?? 0;
+    const end = e.target.selectionEnd ?? 0;
+    if (
+      (e.key === 'Backspace' && start <= 2 && end <= 2) ||
+      (e.key === 'Delete' && start < 2)
+    ) {
+      e.preventDefault();
+    }
+  });
+  inputEl.addEventListener('input', (e) => {
+    const sanitized = sanitizePakistaniPhoneInput(e.target.value);
+    if (e.target.value !== sanitized) {
+      e.target.value = sanitized;
+    }
+    state.deliveryDraft.phone = sanitized;
+    syncPhoneInputs(sanitized, e.target);
+    const errPhoneEl = document.getElementById('err-del-phone');
+    if (errPhoneEl && !validatePhone(sanitized)) errPhoneEl.textContent = '';
+
+    if (state.appliedCoupon?.code === 'FIRST20' && hasPhoneUsedFirstOrder(sanitized)) {
+      state.appliedCoupon = null;
+      persistAll();
+      renderAll();
+      showToast('error', 'FIRST20 removed: this account or phone number already has a previous order.');
+    } else if (
+      state.appliedCoupon?.code === 'FIRST20' &&
+      /^03[0-9]{9}$/.test(sanitized) &&
+      state.apiOnline
+    ) {
+      apiFetch('/orders/check-first-phone', {
+        method: 'POST',
+        body: JSON.stringify({ phone: sanitized }),
+      })
+        .then((check) => {
+          if (check?.used && state.appliedCoupon?.code === 'FIRST20') {
+            state.appliedCoupon = null;
+            persistAll();
+            renderAll();
+            showToast('error', 'FIRST20 removed: this account or phone number already has a previous order.');
+          }
+        })
+        .catch(() => {});
+      persistAll();
+      renderCheckoutReminder();
+    } else {
+      persistAll();
+      renderCheckoutReminder();
+    }
+  });
+  inputEl.addEventListener('blur', (e) => {
+    if (state.appliedCoupon?.code === 'FIRST20' && validatePhone(e.target.value)) {
+      state.appliedCoupon = null;
+      persistAll();
+      renderAll();
+      showToast('error', 'FIRST20 removed: phone number must be 11 digits starting with 03.');
+    }
+  });
+}
+
+attachPhoneInputGuard(document.getElementById('del-phone'));
+attachPhoneInputGuard(document.getElementById('cart-coupon-phone'));
 
 document.getElementById('pay-online-btn')?.addEventListener('click', () => {
   state.paymentMethod = 'ONLINE';
